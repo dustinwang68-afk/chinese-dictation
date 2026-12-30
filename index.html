@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#07101e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="默写闯关">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>四上语文默写王者闯关</title>
+<style>
+:root{
+  --gold:#f6c65b; --gold2:#fff0a8; --red:#d93025; --blue:#1d6fe0; --deep:#08111f;
+  --panel:rgba(8,18,35,.82); --line:rgba(246,198,91,.55); --text:#f8fbff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; color:var(--text); font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%,rgba(29,111,224,.42),transparent 32%),
+    radial-gradient(circle at 88% 18%,rgba(217,48,37,.38),transparent 30%),
+    linear-gradient(135deg,#07101e 0%,#102444 48%,#2a1018 100%);
+  overflow-x:hidden;
+  transition:background .5s ease;
+}
+body.skin-ocean{
+  background:
+    radial-gradient(circle at 12% 8%,rgba(72,209,204,.34),transparent 30%),
+    radial-gradient(circle at 88% 16%,rgba(47,128,237,.36),transparent 32%),
+    linear-gradient(135deg,#041827 0%,#0b3550 50%,#082238 100%);
+}
+body.skin-dream{
+  background:
+    radial-gradient(circle at 14% 8%,rgba(255,126,185,.34),transparent 31%),
+    radial-gradient(circle at 88% 18%,rgba(124,58,237,.38),transparent 32%),
+    linear-gradient(135deg,#210d2e 0%,#431a46 50%,#24113f 100%);
+}
+body.skin-ocean .panel{border-color:rgba(72,209,204,.6); box-shadow:0 18px 50px rgba(0,0,0,.38),0 0 30px rgba(72,209,204,.13)}
+body.skin-dream .panel{border-color:rgba(255,126,185,.6); box-shadow:0 18px 50px rgba(0,0,0,.38),0 0 30px rgba(255,126,185,.14)}
+body.skin-ocean .top-title h1{background:linear-gradient(180deg,#e8ffff,#65e6ff 55%,#1689a8); -webkit-background-clip:text; background-clip:text; color:transparent}
+body.skin-dream .top-title h1{background:linear-gradient(180deg,#fff0f8,#ff9bd0 55%,#a642a8); -webkit-background-clip:text; background-clip:text; color:transparent}
+body.skin-ocean .source,body.skin-ocean .tag{color:#b8ffff}
+body.skin-ocean .tag{border-color:rgba(72,209,204,.55); background:rgba(72,209,204,.1)}
+body.skin-dream .source,body.skin-dream .tag{color:#ffd6ec}
+body.skin-dream .tag{border-color:rgba(255,126,185,.55); background:rgba(255,126,185,.1)}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.16;
+  background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);
+  background-size:42px 42px; -webkit-mask-image:linear-gradient(to bottom,black,transparent 85%); mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+.wrap{width:min(960px,94vw); margin:0 auto; padding:24px 0 42px; position:relative}
+.top-title{text-align:center; margin:8px 0 18px}
+.top-title .badge{display:inline-block; padding:5px 14px; border:1px solid var(--line); border-radius:999px; color:var(--gold2); background:rgba(0,0,0,.25); font-size:14px; letter-spacing:2px}
+.top-title h1{
+  margin:12px 0 6px; font-size:clamp(28px,5vw,46px); line-height:1.15;
+  background:linear-gradient(180deg,#fff8d6,#f6c65b 55%,#b97916);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.45));
+}
+.top-title p{margin:0; color:#c9d8f0; font-size:15px}
+.skin-bar{display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:14px 0 0}
+.skin-btn{padding:7px 13px; font-size:14px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); color:#dce9ff}
+.skin-btn.active{background:linear-gradient(135deg,#f8d978,#c88719); color:#241500; border-color:#ffe9a1; box-shadow:0 5px 14px rgba(246,198,91,.25)}
+body.skin-ocean .skin-btn.active{background:linear-gradient(135deg,#8ef6ff,#1689a8); color:#042230; border-color:#b8ffff}
+body.skin-dream .skin-btn.active{background:linear-gradient(135deg,#ffc2e2,#a642a8); color:#2c0d25; border-color:#ffd6ec}
+.panel{
+  background:var(--panel); border:1px solid var(--line); border-radius:22px; padding:22px;
+  box-shadow:0 18px 50px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.08);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+}
+.start-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr)); gap:14px; margin:22px 0}
+.mode-card{
+  border:1px solid rgba(246,198,91,.38); border-radius:18px; padding:20px 16px; cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+  transition:.2s transform,.2s border-color,.2s box-shadow; text-align:center;
+}
+@media(hover:hover){.mode-card:hover{transform:translateY(-4px); border-color:var(--gold); box-shadow:0 12px 28px rgba(0,0,0,.3),0 0 24px rgba(246,198,91,.18)}}
+.mode-card .icon{font-size:38px; display:block; margin-bottom:10px}
+.mode-card h3{margin:0 0 8px; color:var(--gold2); font-size:20px}
+.mode-card p{margin:0; color:#c7d5ea; font-size:14px; line-height:1.65}
+.btn-row{display:flex; flex-wrap:wrap; gap:10px; justify-content:center}
+button{font-family:inherit; cursor:pointer; border:0; border-radius:12px; padding:11px 18px; font-weight:800; color:#fff; transition:.15s transform,.15s filter,.15s opacity}
+@media(hover:hover){button:hover:not(:disabled){transform:translateY(-1px); filter:brightness(1.08)}}
+button:disabled{opacity:.42; cursor:not-allowed}
+.primary{background:linear-gradient(135deg,#e34234,#a91515); box-shadow:0 7px 18px rgba(217,48,37,.32)}
+.blue{background:linear-gradient(135deg,#2e86f6,#1554b7); box-shadow:0 7px 18px rgba(29,111,224,.3)}
+.gold{background:linear-gradient(135deg,#f8d978,#c88719); color:#241500; box-shadow:0 7px 18px rgba(246,198,91,.25)}
+.ghost{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2)}
+.status{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px}
+.stat{background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:10px 8px; text-align:center}
+.stat b{display:block; font-size:21px; margin-top:2px}
+.stat .label{font-size:12px; color:#aebdd4}
+.hp b{color:#ff6b6b}.score b{color:var(--gold2)}.combo b{color:#65e6ff}.level b{color:#9be7a8}
+.progress{height:10px; background:rgba(255,255,255,.12); border-radius:999px; overflow:hidden; margin:12px 0 18px}
+.progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,#f6c65b,#ff7a59,#e34234); border-radius:999px; transition:width .35s}
+.q-head{display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:12px; flex-wrap:wrap}
+.source{color:var(--gold2); font-weight:800; font-size:15px}
+.tag{font-size:12px; border:1px solid rgba(246,198,91,.45); color:#ffe6a1; padding:3px 9px; border-radius:999px}
+.question{
+  font-size:clamp(18px,2.4vw,23px); line-height:2.15; background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:20px; margin-bottom:14px;
+}
+.blank{
+  width:min(150px,34vw); min-width:82px; font:inherit; font-weight:800; text-align:center;
+  color:#111; background:#fff; border:3px solid var(--gold); border-radius:9px; padding:5px 8px; margin:0 3px;
+  outline:none;
+}
+.blank:focus{box-shadow:0 0 0 4px rgba(246,198,91,.22)}
+.blank.long{width:min(560px,90vw); font-size:17px}
+.blank.correct{background:#d9ffe2; border-color:#35d07f; color:#087a39}
+.blank.wrong{background:#ffe1e1; border-color:#ff5a5a; color:#b42318}
+.feedback{display:none; border-radius:14px; padding:13px 15px; margin:12px 0; line-height:1.75; font-size:16px}
+.feedback.show{display:block; animation:pop .22s ease}
+.feedback.ok{background:rgba(29,156,92,.2); border:1px solid #35d07f; color:#c9ffe0}
+.feedback.no{background:rgba(190,42,42,.22); border:1px solid #ff6b6b; color:#ffd7d7}
+.feedback .answer{color:var(--gold2); font-weight:900}
+.tip{margin-top:8px; color:#d7e4f8; font-size:14px}
+.actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:8px}
+.hint-box{display:none; margin-top:10px; padding:10px 12px; border-left:4px solid var(--gold); background:rgba(246,198,91,.1); border-radius:8px; color:#ffe9b0; line-height:1.7}
+.hint-box.show{display:block}
+.end{text-align:center; padding:28px 18px}
+.end .crown{font-size:64px; display:block; animation:float 2s ease-in-out infinite}
+.end h2{color:var(--gold2); font-size:30px; margin:12px 0}
+.end .rank{font-size:22px; font-weight:900; color:#fff; margin:10px 0}
+.end p{color:#cbd8ec; line-height:1.9}
+.stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:18px 0}
+.stats-grid .stat b{font-size:19px}
+.wrong-list{display:grid; gap:10px; margin:16px 0}
+.wrong-item{text-align:left; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); border-radius:13px; padding:13px 15px; line-height:1.8}
+.wrong-item .q{color:#fff; margin-bottom:5px}
+.wrong-item .a{color:#ffd66b; font-weight:800}
+.modal{position:fixed; inset:0; z-index:20; display:none; background:rgba(0,0,0,.68); padding:4vh 16px; overflow:auto}
+.modal.show{display:block}
+.modal-card{width:min(900px,100%); margin:auto; background:#fbf6e8; color:#242018; border-radius:20px; padding:24px; box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.modal-card h2{margin:0 0 14px; color:#7a2c8c; text-align:center}
+.text-item{border:1px dashed #b99bd0; background:#fffdf7; border-radius:14px; padding:14px 16px; margin:12px 0; line-height:2; font-size:16px}
+.text-item h3{margin:0 0 6px; color:#6d2884}
+.text-item .author{color:#8a6a96; font-size:14px; margin-bottom:6px}
+.modal-close{float:right}
+.footer-note{text-align:center; color:#9db0cb; font-size:13px; margin-top:16px; line-height:1.7}
+@keyframes pop{from{transform:scale(.98); opacity:0}to{transform:scale(1); opacity:1}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes critPop{0%{transform:scale(.82); filter:brightness(1)}45%{transform:scale(1.08); filter:brightness(1.35)}100%{transform:scale(1); filter:brightness(1)}}
+@keyframes shakeX{0%,100%{transform:translateX(0)}18%{transform:translateX(-9px)}36%{transform:translateX(8px)}54%{transform:translateX(-6px)}72%{transform:translateX(4px)}}
+@keyframes scoreFly{0%{opacity:0; transform:translateY(12px) scale(.8)}25%{opacity:1; transform:translateY(0) scale(1.15)}100%{opacity:0; transform:translateY(-34px) scale(1)}}
+.feedback.crit{animation:critPop .48s cubic-bezier(.2,1.5,.4,1)}
+.question.shake{animation:shakeX .42s ease}
+.score-fly{position:fixed; z-index:50; pointer-events:none; font-weight:900; font-size:28px; color:#ffe680; text-shadow:0 3px 10px rgba(0,0,0,.55); animation:scoreFly .9s ease-out forwards}
+.rank-badge{display:inline-block; margin:8px auto 4px; padding:8px 22px; border-radius:999px; font-size:24px; font-weight:900; letter-spacing:2px; border:2px solid rgba(255,255,255,.35)}
+.rank-bronze{background:linear-gradient(135deg,#b87333,#6e3f16); color:#fff3df}
+.rank-silver{background:linear-gradient(135deg,#f1f5f9,#94a3b8); color:#172033}
+.rank-gold{background:linear-gradient(135deg,#fff0a8,#d69a18); color:#3a2400}
+.rank-diamond{background:linear-gradient(135deg,#b9f6ff,#38bdf8 55%,#6366f1); color:#071827}
+.rank-king{background:linear-gradient(135deg,#fff3a3,#f59e0b 45%,#dc2626); color:#fff; box-shadow:0 0 28px rgba(245,158,11,.55)}
+@media(max-width:720px){
+  .start-grid,.stats-grid{grid-template-columns:1fr 1fr}
+  .panel{padding:16px}
+  .question{padding:15px}
+  button{flex:1 1 auto}
+}
+
+/* ===================== iPhone / iOS 适配 ===================== */
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%; background:#07101e}
+body{min-height:100dvh; -webkit-tap-highlight-color:transparent}
+button,.mode-card{touch-action:manipulation; -webkit-user-select:none; user-select:none}
+button:active:not(:disabled),.mode-card:active{transform:scale(.97); filter:brightness(1.12)}
+.blank{-webkit-appearance:none; appearance:none}
+.blank:disabled{opacity:1; -webkit-text-fill-color:currentColor}   /* iOS 会把禁用输入框的字变灰 */
+.blank.long{display:block; max-width:100%; margin:8px auto; line-height:1.6; padding:8px 10px; resize:none; overflow:hidden}
+body.modal-open{overflow:hidden}
+.modal{-webkit-overflow-scrolling:touch; overscroll-behavior:contain}
+.toast{
+  position:fixed; left:50%; top:calc(16px + env(safe-area-inset-top)); transform:translateX(-50%); z-index:60;
+  max-width:86vw; padding:11px 18px; border-radius:999px; background:#fff3c4; color:#3a2400; font-weight:800; font-size:15px;
+  box-shadow:0 8px 24px rgba(0,0,0,.45); opacity:0; pointer-events:none; transition:opacity .2s;
+}
+.toast.show{opacity:1}
+@media(max-width:720px),(max-height:500px){
+  .wrap{
+    width:auto;
+    padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right))
+            calc(20px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+  }
+  button{min-height:44px; padding:10px 14px; font-size:16px}
+  .top-title{margin:4px 0 14px}
+  .top-title h1{font-size:clamp(22px,7vw,32px); margin:10px 0 6px}
+  .top-title p{font-size:13px}
+  .skin-bar{flex-wrap:nowrap}
+  .skin-btn{flex:1 1 0; padding:8px 4px; font-size:14px; white-space:nowrap}
+  .panel{padding:14px; border-radius:18px}
+  .start-grid{margin:0 0 14px; gap:10px}
+  .mode-card{padding:14px 10px}
+  .mode-card .icon{font-size:30px; margin-bottom:6px}
+  .mode-card h3{font-size:17px; margin-bottom:6px}
+  .mode-card p{font-size:13px; line-height:1.55}
+  .btn-row button:first-child{flex-basis:100%}
+
+  /* 答题时收起大标题和外层边框，给题目与键盘让位 */
+  body.playing .top-title, body.playing .wrap > .footer-note{display:none}
+  body.playing #app{padding:0; border:0; background:none; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none}
+  .status{grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:8px}
+  .status .stat{padding:6px 2px; border-radius:11px}
+  .status .stat b{font-size:16px; margin-top:0; white-space:nowrap}
+  .status .stat .label{font-size:11px}
+  .progress{height:6px; margin:8px 0 10px}
+  .q-head{margin-bottom:8px}
+  .question{font-size:19px; line-height:2; padding:12px 14px; margin-bottom:10px}
+  .blank{padding:3px 6px}
+  .actions{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  #submitBtn{order:-2}
+  #nextBtn{order:-1}
+  .feedback{margin:10px 0; padding:11px 13px}
+  .end{padding:20px 14px}
+  .end .crown{font-size:52px}
+  .end h2{font-size:26px; margin:8px 0}
+
+  /* 背诵锦囊：全屏显示，标题和关闭按钮始终可见 */
+  .modal{padding:0; background:#fbf6e8}
+  .modal-card{border-radius:0; box-shadow:none; padding:0 14px calc(24px + env(safe-area-inset-bottom)); min-height:100%}
+  .modal-close{position:sticky; float:right; z-index:2; top:calc(8px + env(safe-area-inset-top)); margin-top:calc(8px + env(safe-area-inset-top))}
+  .modal-card h2{
+    position:sticky; top:0; z-index:1; text-align:left; font-size:19px; line-height:44px; margin:0 -14px 8px;
+    padding:calc(8px + env(safe-area-inset-top)) 100px 8px 14px; background:#fbf6e8; border-bottom:1px solid #e6dac0;
+  }
+  .text-item{font-size:17px; line-height:1.9; padding:12px 14px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .start-grid{grid-template-columns:repeat(4,1fr)}
+  .actions{grid-template-columns:repeat(4,1fr)}
+  .modal-card{padding-left:calc(14px + env(safe-area-inset-left)); padding-right:calc(14px + env(safe-area-inset-right))}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top-title">
+    <span class="badge">2026秋新版 · 四上语文</span>
+    <h1>⚔️ 古诗文默写王者闯关</h1>
+    <p>背诵原文 · 易错字挖空 · 高频考点 · 错题自动收藏</p>
+    <div class="skin-bar" aria-label="英雄皮肤切换">
+      <button class="skin-btn active" id="skinDefault" onclick="setSkin('default')">🔥 烈火红</button>
+      <button class="skin-btn" id="skinOcean" onclick="setSkin('ocean')">💧 深海蓝</button>
+      <button class="skin-btn" id="skinDream" onclick="setSkin('dream')">🌸 幻梦紫</button>
+    </div>
+  </header>
+
+  <main class="panel" id="app"></main>
+  <div class="footer-note">建议每关先读“背诵锦囊”，再进行默写；答错的字会自动进入错题本。</div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="modal" id="codexModal" aria-hidden="true">
+  <div class="modal-card">
+    <button class="gold modal-close" onclick="closeCodex()">关闭</button>
+    <h2>📖 四上必背内容锦囊</h2>
+    <div id="codexBody"></div>
+  </div>
+</div>
+
+<script>
+/* ===================== 背诵原文库 ===================== */
+const TEXTS = [
+  {t:"《观潮》第3—4自然段", a:"", p:[
+    "午后一点左右，从远处传来隆隆的响声，好像闷雷滚动。顿时人声鼎沸，有人告诉我们，潮来了！我们踮着脚往东望去，江面还是风平浪静，看不出有什么变化。过了一会儿，响声越来越大，只见东边水天相接的地方出现了一条白线，人群又沸腾起来。",
+    "那条白线很快地向我们移来，逐渐拉长，变粗，横贯江面。再近些，只见白浪翻滚，形成一堵高高的水墙。浪潮越来越近，犹如千万匹白色战马齐头并进，浩浩荡荡地飞奔而来；那声音如同山崩地裂，好像大地都被震得颤动起来。"
+  ]},
+  {t:"《赠刘景文》", a:"[宋]苏轼", p:["荷尽已无擎雨盖，菊残犹有傲霜枝。","一年好景君须记，最是橙黄橘绿时。"]},
+  {t:"《暮江吟》", a:"[唐]白居易", p:["一道残阳铺水中，半江瑟瑟半江红。","可怜九月初三夜，露似真珠月似弓。"]},
+  {t:"《题西林壁》", a:"[宋]苏轼", p:["横看成岭侧成峰，远近高低各不同。","不识庐山真面目，只缘身在此山中。"]},
+  {t:"《雪梅》", a:"[宋]卢钺", p:["梅雪争春未肯降，骚人阁笔费评章。","梅须逊雪三分白，雪却输梅一段香。"]},
+  {t:"语文园地二", a:"", p:[
+    "博学之，审问之，慎思之，明辨之，笃行之。——《中庸》",
+    "智能之士，不学不成，不问不知。——王充",
+    "人非生而知之者，孰能无惑？——韩愈",
+    "善疑者，不疑人之所疑，而疑人之所不疑。——方以智"
+  ]},
+  {t:"《精卫填海》", a:"《山海经·北山经》", p:["炎帝之少女，名曰女娃。女娃游于东海，溺而不返，故为精卫，常衔西山之木石，以堙于东海。"]},
+  {t:"《黄鹤楼送孟浩然之广陵》", a:"[唐]李白", p:["故人西辞黄鹤楼，烟花三月下扬州。","孤帆远影碧空尽，唯见长江天际流。"]},
+  {t:"语文园地三", a:"", p:[
+    "立了秋，把扇丢。","二八月，乱穿衣。","夏雨少，秋霜早。","八月里来雁门开，雁儿脚上带霜来。",
+    "一场秋雨一场寒，十场秋雨要穿棉。","八月暖，九月温，十月还有小阳春。"
+  ]},
+  {t:"《嫦娥》", a:"[唐]李商隐", p:["云母屏风烛影深，长河渐落晓星沉。","嫦娥应悔偷灵药，碧海青天夜夜心。"]},
+  {t:"《王戎不取道旁李》", a:"《世说新语·雅量》", p:["王戎七岁，尝与诸小儿游。看道边李树多子折枝，诸儿竞走取之，唯戎不动。人问之，答曰：“树在道边而多子，此必苦李。”取之，信然。"]},
+  {t:"语文园地七", a:"", p:[
+    "尺有所短，寸有所长。","机不可失，时不再来。","一言既出，驷马难追。","差之毫厘，谬以千里。",
+    "仁者见仁，智者见智。","知无不言，言无不尽。"
+  ]},
+  {t:"《凉州词》", a:"[唐]王翰", p:["葡萄美酒夜光杯，欲饮琵琶马上催。","醉卧沙场君莫笑，古来征战几人回？"]},
+  {t:"《出塞》", a:"[唐]王昌龄", p:["秦时明月汉时关，万里长征人未还。","但使龙城飞将在，不教胡马度阴山。"]},
+  {t:"《夏日绝句》", a:"[宋]李清照", p:["生当作人杰，死亦为鬼雄。","至今思项羽，不肯过江东。"]},
+  {t:"《别董大》", a:"[唐]高适", p:["千里黄云白日曛，北风吹雁雪纷纷。","莫愁前路无知己，天下谁人不识君？"]}
+];
+
+/* ===================== 默写题库 ===================== */
+const Q = [
+ // 观潮
+ {t:"《观潮》第3—4自然段",q:"从远处传来隆隆的响声，好像闷雷____。",a:["滚动"],tip:"“滚动”的“滚”右边笔画较多，不要少写点画。",hot:true},
+ {t:"《观潮》第3—4自然段",q:"顿时人声____，有人告诉我们，潮来了！",a:["鼎沸"],tip:"“鼎沸”形容喧闹，“鼎”的笔顺要注意。",hot:true},
+ {t:"《观潮》第3—4自然段",q:"江面还是____，看不出有什么变化。",a:["风平浪静"],tip:"“静”不要写成“净”。",hot:true},
+ {t:"《观潮》第3—4自然段",q:"只见东边____的地方出现了一条白线。",a:["水天相接"],tip:"“接”是提手旁，不要写成“结”。",hot:true},
+ {t:"《观潮》第3—4自然段",q:"人群又____起来。",a:["沸腾"],tip:"“沸腾”都是月字旁，不要写成“佛腾”。",hot:true},
+ {t:"《观潮》第3—4自然段",q:"那条白线很快地向我们移来，逐渐拉长，变粗，____江面。",a:["横贯"],tip:"“贯”的上半部分不要写成“毋”。"},
+ {t:"《观潮》第3—4自然段",q:"再近些，只见白浪翻滚，形成一堵高高的____。",a:["水墙"],tip:"“墙”是土字旁。"},
+ {t:"《观潮》第3—4自然段",q:"犹如千万匹白色战马____，浩浩荡荡地飞奔而来。",a:["齐头并进"],tip:"“并进”的“进”不要写成“近”。",hot:true},
+ {t:"《观潮》第3—4自然段",q:"那声音如同____，好像大地都被震得颤动起来。",a:["山崩地裂"],tip:"“崩”是山字头，“裂”是衣字底。",hot:true},
+ {t:"《观潮》第3—4自然段",q:"好像大地都被____得颤动起来。",a:["震"],tip:"“震”是雨字头，不要写成“振”。",hot:true},
+
+ // 赠刘景文
+ {t:"《赠刘景文》",q:"荷尽已无____雨盖，菊残犹有傲霜枝。",a:["擎"],tip:"“擎”读 qíng，下面是“手”。",hot:true},
+ {t:"《赠刘景文》",q:"一年好景君须记，最是____时。",a:["橙黄橘绿"],tip:"“橙、橘”都是木字旁；“橘”笔画多，注意右上部分。",hot:true},
+ {t:"《赠刘景文》",q:"荷尽已无擎雨盖，菊残犹有____枝。",a:["傲霜"],tip:"“傲”是单人旁，“霜”是雨字头。"},
+
+ // 暮江吟
+ {t:"《暮江吟》",q:"一道残阳铺水中，半江____半江红。",a:["瑟瑟"],tip:"“瑟”读 sè，注意下面不是“必”。",hot:true},
+ {t:"《暮江吟》",q:"可怜九月初三夜，露似____月似弓。",a:["真珠"],tip:"课文写的是“真珠”，不要写成“珍珠”。",hot:true},
+ {t:"《暮江吟》",q:"一道____铺水中，半江瑟瑟半江红。",a:["残阳"],tip:"“残”是歹字旁。"},
+
+ // 题西林壁
+ {t:"《题西林壁》",q:"横看成岭侧成峰，____各不同。",a:["远近高低"],tip:"“低”是单人旁，不要少写笔画。"},
+ {t:"《题西林壁》",q:"不识庐山真面目，只____身在此山中。",a:["缘"],tip:"“缘”读 yuán，是绞丝旁，不要写成“原”。",hot:true},
+ {t:"《题西林壁》",q:"横看成____侧成峰，远近高低各不同。",a:["岭"],tip:"“岭”是山字旁，与“峰”一样表示山势。"},
+
+ // 雪梅
+ {t:"《雪梅》",q:"梅雪争春未肯____，骚人阁笔费评章。",a:["降"],tip:"“降”在这里读 xiáng，意思是服输。",hot:true},
+ {t:"《雪梅》",q:"梅须____雪三分白，雪却输梅一段香。",a:["逊"],tip:"“逊”读 xùn，走之底里面是“孙”。",hot:true},
+ {t:"《雪梅》",q:"梅须逊雪三分白，雪却____梅一段香。",a:["输"],tip:"“输”是车字旁。"},
+
+ // 园地二
+ {t:"语文园地二",q:"博学之，审问之，____之，明辨之，笃行之。",a:["慎思"],tip:"“慎”是竖心旁；“辨”中间是一点一撇。",hot:true},
+ {t:"语文园地二",q:"博学之，审问之，慎思之，明辨之，____行之。",a:["笃"],tip:"“笃”读 dǔ，竹字头下面是“马”。",hot:true},
+ {t:"语文园地二",q:"人非生而知之者，孰能无____？",a:["惑"],tip:"“惑”上面是“或”，下面是“心”。",hot:true},
+ {t:"语文园地二",q:"智能之士，不学不成，不问不____。",a:["知"],tip:"出自王充，强调学习和发问。"},
+
+ // 精卫填海
+ {t:"《精卫填海》",q:"炎帝之____，名曰女娃。",a:["少女"],tip:"这里的“少女”指小女儿，不是现代意义的年轻女子。",hot:true},
+ {t:"《精卫填海》",q:"女娃游于东海，____而不返。",a:["溺"],tip:"“溺”读 nì，三点水，右边是“弱”。",hot:true},
+ {t:"《精卫填海》",q:"故为精卫，常____西山之木石。",a:["衔"],tip:"“衔”是双人旁，中间是“金”，不要写成“街”。",hot:true},
+ {t:"《精卫填海》",q:"以____于东海。",a:["堙"],tip:"“堙”读 yīn，意思是填塞；提土旁。",hot:true},
+ {t:"《精卫填海》",q:"女娃游于东海，溺而不____，故为精卫。",a:["返"],tip:"“返”是走之底，不要写成“反”。"},
+
+ // 黄鹤楼
+ {t:"《黄鹤楼送孟浩然之广陵》",q:"故人西____黄鹤楼，烟花三月下扬州。",a:["辞"],tip:"“辞”是辛字旁，不要写成“词”。",hot:true},
+ {t:"《黄鹤楼送孟浩然之广陵》",q:"____远影碧空尽，唯见长江天际流。",a:["孤帆"],tip:"“孤”是子字旁，“帆”是巾字旁。",hot:true},
+ {t:"《黄鹤楼送孟浩然之广陵》",q:"孤帆远影碧空尽，____见长江天际流。",a:["唯"],tip:"“唯”是口字旁，不要写成“惟”。"},
+
+ // 园地三
+ {t:"语文园地三",q:"立了秋，把扇____。",a:["丢"],tip:"这是气象谚语，意思是立秋后天气转凉，不用再扇扇子。"},
+ {t:"语文园地三",q:"八月里来雁门开，____脚上带霜来。",a:["雁儿"],tip:"“雁”是厂字头，里面有两个“隹”，不要写成“燕”。",hot:true},
+ {t:"语文园地三",q:"一场秋雨一场寒，十场秋雨要____。",a:["穿棉"],tip:"“棉”是木字旁，不要写成“绵”。",hot:true},
+ {t:"语文园地三",q:"八月暖，九月温，十月还有小____。",a:["阳春"],tip:"“阳春”指温暖的春天，这里指小阳春天气。"},
+ {t:"语文园地三",q:"夏雨少，秋霜____。",a:["早"],tip:"注意谚语中的因果关系。"},
+
+ // 嫦娥
+ {t:"《嫦娥》",q:"云母屏风烛影深，长河渐落____星沉。",a:["晓"],tip:"“晓”是日字旁，指天快亮时。",hot:true},
+ {t:"《嫦娥》",q:"嫦娥应悔偷灵药，碧海青天夜夜____。",a:["心"],tip:"“夜夜心”的“心”不要写成“新”。"},
+ {t:"《嫦娥》",q:"云母屏风____影深，长河渐落晓星沉。",a:["烛"],tip:"“烛”是火字旁。"},
+
+ // 王戎
+ {t:"《王戎不取道旁李》",q:"王戎七岁，____与诸小儿游。",a:["尝"],tip:"“尝”在这里是“曾经”的意思。",hot:true},
+ {t:"《王戎不取道旁李》",q:"看道边李树多子折枝，诸儿____取之，唯戎不动。",a:["竞走"],tip:"“竞走”指争着跑过去；“竞”中间是“口”，不要写成“竟”。",hot:true},
+ {t:"《王戎不取道旁李》",q:"人问之，答曰：“树在道边而多子，此必____。”",a:["苦李"],tip:"“苦”是草字头。"},
+ {t:"《王戎不取道旁李》",q:"取之，____。",a:["信然"],tip:"“信然”意思是的确如此；“信”是单人旁。",hot:true},
+ {t:"《王戎不取道旁李》",q:"诸儿竞走取之，____戎不动。",a:["唯"],tip:"“唯”表示“只有”。"},
+
+ // 园地七
+ {t:"语文园地七",q:"尺有所短，____。",a:["寸有所长"],tip:"“长”在这里读 cháng。",hot:true},
+ {t:"语文园地七",q:"机不可失，____。",a:["时不再来"],tip:"“再”不要写成“在”。",hot:true},
+ {t:"语文园地七",q:"一言既出，____。",a:["驷马难追"],tip:"“驷”读 sì，是马字旁；不要写成“四马”。",hot:true},
+ {t:"语文园地七",q:"差之毫厘，____。",a:["谬以千里"],tip:"“谬”读 miù，言字旁；“毫厘”都是长度单位。",hot:true},
+ {t:"语文园地七",q:"仁者见仁，____。",a:["智者见智"],tip:"注意“智”是日字底。"},
+ {t:"语文园地七",q:"知无不言，____。",a:["言无不尽"],tip:"“尽”在这里是“完”的意思。"},
+
+ // 凉州词
+ {t:"《凉州词》",q:"葡萄美酒夜光杯，欲饮____马上催。",a:["琵琶"],tip:"“琵琶”两个字都是王字旁，不要写成“枇杷”。",hot:true},
+ {t:"《凉州词》",q:"醉卧沙场君莫笑，古来征战几人____？",a:["回"],tip:"“回”不要写成“归”。"},
+ {t:"《凉州词》",q:"葡萄美酒夜光杯，欲饮琵琶马上____。",a:["催"],tip:"“催”是单人旁。"},
+
+ // 出塞
+ {t:"《出塞》",q:"秦时明月汉时关，万里____人未还。",a:["长征"],tip:"“征”是双人旁，不要写成“证”。",hot:true},
+ {t:"《出塞》",q:"但使龙城飞将在，不教胡马____阴山。",a:["度"],tip:"“度”是越过的意思，不要写成“渡”。",hot:true},
+ {t:"《出塞》",q:"但使龙城飞将在，不____胡马度阴山。",a:["教"],tip:"“教”在这里读 jiāo，意思是“使、让”。"},
+
+ // 夏日绝句
+ {t:"《夏日绝句》",q:"生当作人杰，死亦为____。",a:["鬼雄"],tip:"“杰”是木字底，“雄”是隹字旁。",hot:true},
+ {t:"《夏日绝句》",q:"至今思项羽，不肯过____。",a:["江东"],tip:"“江东”的“江”是三点水。",hot:true},
+ {t:"《夏日绝句》",q:"生当作人杰，死亦为鬼雄。至今思项羽，不肯过江东。作者是____。",a:["李清照"],tip:"李清照是宋代女词人。"},
+
+ // 别董大
+ {t:"《别董大》",q:"千里黄云白日____，北风吹雁雪纷纷。",a:["曛"],tip:"“曛”读 xūn，日字旁，指夕阳的余光。",hot:true},
+ {t:"《别董大》",q:"莫愁前路无知己，天下谁人不____君？",a:["识"],tip:"“识”在这里读 shí。",hot:true},
+ {t:"《别董大》",q:"莫愁前路无知____，天下谁人不识君？",a:["己"],tip:"“己”不要写成“已”或“巳”。",hot:true},
+
+ /* ===================== 理解性默写·情景运用 ===================== */
+ {t:"情景理解·《题西林壁》",scene:true,hot:true,q:"小明写作文时说：“看问题不能只看局部，要全面、客观。”这可以用《题西林壁》中的诗句来概括：“____”。",a:["不识庐山真面目，只缘身在此山中"],tip:"“缘”是因为的意思；注意“庐山”“缘”的写法。"},
+ {t:"情景理解·《雪梅》",scene:true,hot:true,q:"老师安慰总觉得自己不如别人的同学：“每个人都有长处和短处。”可以引用《雪梅》中的名句：“____”。",a:["梅须逊雪三分白，雪却输梅一段香"],tip:"“逊”是不及、比不上；“输”是逊色。"},
+ {t:"情景理解·《暮江吟》",scene:true,hot:true,q:"秋夜，露珠晶莹，像珍珠一样，弯弯的月亮像一张弓。诗人把这样的景色写成：“____”。",a:["可怜九月初三夜，露似真珠月似弓"],tip:"课文原文是“真珠”，不要写成“珍珠”。"},
+ {t:"情景理解·《赠刘景文》",scene:true,hot:true,q:"爷爷用一句诗鼓励我们珍惜成熟收获的美好时光：“一年好景君须记，____。”",a:["最是橙黄橘绿时"],tip:"“橙黄橘绿”写的是秋末冬初的丰收景象。"},
+ {t:"情景理解·《出塞》",scene:true,hot:true,q:"人们盼望有像李广那样的良将镇守边疆，让敌人不敢侵犯，正如《出塞》所写：“____”。",a:["但使龙城飞将在，不教胡马度阴山"],tip:"“教”读 jiāo，是“使、让”的意思；“度”不要写成“渡”。"},
+ {t:"情景理解·《凉州词》",scene:true,hot:true,q:"将士们在战场上饮酒，表现出视死如归的豪迈气概，对应的诗句是：“____”。",a:["醉卧沙场君莫笑，古来征战几人回"],tip:"“沙场”指战场；“征战”不要写成“征站”。"},
+ {t:"情景理解·《夏日绝句》",scene:true,hot:true,q:"表达活着要做人中豪杰、死后也要做鬼中英雄的爱国气节，应默写：“____”。",a:["生当作人杰，死亦为鬼雄"],tip:"“杰”“雄”都是高频易错字。"},
+ {t:"情景理解·《别董大》",scene:true,hot:true,q:"朋友即将远行，诗人用“____”劝慰他：天下哪里没有认识你的人呢？",a:["莫愁前路无知己，天下谁人不识君"],tip:"“己”不要写成“已”；“愁”是心字底。"},
+ {t:"情景理解·《黄鹤楼送孟浩然之广陵》",scene:true,hot:true,q:"诗人站在江边，一直望着友人的船消失在碧空尽头，只看见长江向天边流去。这是：“____”。",a:["孤帆远影碧空尽，唯见长江天际流"],tip:"“孤帆”“碧空”“唯”要写准确。"},
+ {t:"情景理解·《嫦娥》",scene:true,hot:true,q:"嫦娥在月宫中夜夜面对碧海青天，内心充满孤独和悔恨。对应诗句是：“____”。",a:["嫦娥应悔偷灵药，碧海青天夜夜心"],tip:"“悔”是竖心旁；“碧”是石字底。"},
+ {t:"情景理解·《精卫填海》",scene:true,hot:true,q:"精卫一次次衔来木石，想要填平东海，体现了坚持不懈的精神。文中写它的行为是：“____”。",a:["常衔西山之木石，以堙于东海"],tip:"“衔”不要写成“街”；“堙”是填塞的意思。"},
+ {t:"情景理解·《王戎不取道旁李》",scene:true,hot:true,q:"王戎看见路边李树果实很多，就判断李子一定苦。他判断的依据是：“____”。",a:["树在道边而多子，此必苦李"],tip:"“子”指果实；这句话体现王戎善于观察和推理。"},
+ {t:"情景理解·语文园地二",scene:true,hot:true,q:"学习要广泛涉猎、详细求教、谨慎思考、清晰辨别、切实实行，对应的名句是：“____”。",a:["博学之，审问之，慎思之，明辨之，笃行之"],tip:"“慎”“辨”“笃”都是高频易错字。"},
+ {t:"情景理解·语文园地二",scene:true,hot:true,q:"老师告诉我们：人不是一生下来就懂得道理，谁能没有疑惑呢？这句话是：“____”。",a:["人非生而知之者，孰能无惑"],tip:"“孰”是“谁”的意思；“惑”是心字底。"},
+ {t:"情景理解·语文园地二",scene:true,q:"王充说，有能力的人也不是天生就有知识，不学习不会有成就，不请教就不会知道。这句话是：“____”。",a:["智能之士，不学不成，不问不知"],tip:"注意“知”的意思是“知道”。"},
+ {t:"情景理解·语文园地七",scene:true,hot:true,q:"答应别人的话就要做到，因为“____”，承诺一旦说出就很难收回。",a:["一言既出，驷马难追"],tip:"“驷马”指四匹马拉的车；“驷”是马字旁。"},
+ {t:"情景理解·语文园地七",scene:true,hot:true,q:"机会很难得，要及时抓住，不能等待，正如谚语所说：“____”。",a:["机不可失，时不再来"],tip:"“再”不要写成“在”。"},
+ {t:"情景理解·语文园地七",scene:true,hot:true,q:"一件小事上的微小差错，可能造成很大的错误，这就是“____”。",a:["差之毫厘，谬以千里"],tip:"“谬”读 miù；“毫厘”表示很小的长度。"},
+ {t:"情景理解·语文园地七",scene:true,hot:true,q:"每个人都有自己的长处和短处，不能只看别人的不足，可以用“____”来概括。",a:["尺有所短，寸有所长"],tip:"“长”在这里读 cháng。"},
+ {t:"情景理解·《观潮》",scene:true,hot:true,q:"浪潮越来越近，像千万匹白色战马齐头并进、浩浩荡荡地飞奔而来。文中这一比喻句是：“____”。",a:["浪潮越来越近，犹如千万匹白色战马齐头并进，浩浩荡荡地飞奔而来"],tip:"“浩浩荡荡”的“荡”不要少写草字头；“犹”是反犬旁。"},
+ {t:"情景理解·语文园地三",scene:true,q:"秋天一场雨比一场雨冷，所以奶奶说：“____”，提醒我们及时添衣。",a:["一场秋雨一场寒，十场秋雨要穿棉"],tip:"“棉”是木字旁，不要写成“绵”。"},
+ {t:"情景理解·语文园地三",scene:true,q:"立秋一到，天气转凉，人们不再扇扇子，这正是谚语“____”所说的现象。",a:["立了秋，把扇丢"],tip:"这是气象谚语，意思是立秋后天气逐渐转凉。"}
+];
+
+/* ===================== 游戏状态 ===================== */
+const STORE_KEY = "sishang_mozixie_cuoti_v1";
+let mode = "all", list = [], idx = 0, hp = 3, score = 0, combo = 0, maxCombo = 0;
+let correctCount = 0, answered = false, wrongBook = loadWrong();
+let hintOpened = false;
+
+function loadWrong(){
+  try{ return JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); }
+  catch(e){ return []; }
+}
+function saveWrong(){ localStorage.setItem(STORE_KEY, JSON.stringify(wrongBook)); }
+function normalize(s){
+  return String(s || "").toLowerCase().replace(/[\s，。！？、；：“”‘’（）()《》—…·,.!?;:"'\-_]/g,"");
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+
+/* 轻提示：代替系统弹窗，不会打断 iPhone 键盘 */
+let toastTimer = 0;
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove("show"),1800);
+}
+/* 答题状态：手机上隐藏大标题；切换页面时回到顶部 */
+function setPlaying(on){
+  document.body.classList.toggle("playing", on);
+  window.scrollTo(0,0);
+}
+function autoGrow(el){
+  if(el.tagName !== "TEXTAREA") return;
+  el.style.height = "auto";
+  el.style.height = (el.scrollHeight + el.offsetHeight - el.clientHeight) + "px";
+}
+
+/* ===================== 皮肤与音效 ===================== */
+let audioCtx = null;
+let currentSkin = localStorage.getItem("sishang_skin") || "default";
+
+function ensureAudio(){
+  if(!audioCtx){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(AC) audioCtx = new AC();
+  }
+  if(audioCtx && audioCtx.state !== "running") audioCtx.resume();
+}
+function tone(freq, start, duration, type="sine", volume=.16){
+  if(!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime + start);
+  gain.gain.setValueAtTime(volume, audioCtx.currentTime + start);
+  gain.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + start + duration);
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.start(audioCtx.currentTime + start);
+  osc.stop(audioCtx.currentTime + start + duration);
+}
+function playSound(kind){
+  ensureAudio();
+  if(kind === "correct"){
+    tone(523.25,0,.12,"triangle",.18);
+    tone(659.25,.09,.12,"triangle",.18);
+    tone(783.99,.18,.18,"triangle",.16);
+  }else if(kind === "crit"){
+    tone(659.25,0,.1,"square",.11);
+    tone(880,.08,.12,"square",.11);
+    tone(1174.66,.16,.2,"triangle",.16);
+  }else if(kind === "wrong"){
+    tone(196,0,.16,"sawtooth",.12);
+    tone(146.83,.12,.22,"sawtooth",.1);
+  }else if(kind === "skin"){
+    tone(440,0,.08,"sine",.14);
+    tone(660,.07,.12,"sine",.14);
+  }else if(kind === "finish"){
+    [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,i*.12,.18,"triangle",.15));
+  }
+}
+function setSkin(skin, silent=false){
+  currentSkin = skin;
+  localStorage.setItem("sishang_skin", skin);
+  document.body.classList.remove("skin-ocean","skin-dream");
+  if(skin === "ocean") document.body.classList.add("skin-ocean");
+  if(skin === "dream") document.body.classList.add("skin-dream");
+  ["default","ocean","dream"].forEach(name=>{
+    const btn = document.getElementById("skin"+name.charAt(0).toUpperCase()+name.slice(1));
+    if(btn) btn.classList.toggle("active", name===skin);
+  });
+  if(!silent) playSound("skin");
+}
+function showScoreFly(text, x, y){
+  const el = document.createElement("div");
+  el.className = "score-fly";
+  el.textContent = text;
+  el.style.left = `${Math.min(window.innerWidth-120, Math.max(20,x-35))}px`;
+  el.style.top = `${Math.max(70,y-20)}px`;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),900);
+}
+
+/* ===================== 首页 ===================== */
+function renderHome(){
+  setPlaying(false);
+  const wrongCount = wrongBook.length;
+  document.getElementById("app").innerHTML = `
+    <section class="start-grid">
+      <div class="mode-card" onclick="startGame('scene')">
+        <span class="icon">🧩</span><h3>情景理解默写</h3>
+        <p>根据具体情境判断诗句、名言或文言文句子，练审题与运用。</p>
+      </div>
+      <div class="mode-card" onclick="startGame('hot')">
+        <span class="icon">🔥</span><h3>高频易错</h3>
+        <p>优先练习考试常考的易错字、理解性默写和文言字词。</p>
+      </div>
+      <div class="mode-card" onclick="startGame('all')">
+        <span class="icon">⚔️</span><h3>全文闯关</h3>
+        <p>按背诵内容顺序闯关，覆盖古诗、文言文、谚语和名言。</p>
+      </div>
+      <div class="mode-card" onclick="startGame('wrong')">
+        <span class="icon">📕</span><h3>错题重练</h3>
+        <p>自动收集答错的字和句子，答对后移出错题本。当前 ${wrongCount} 题。</p>
+      </div>
+    </section>
+    <div class="btn-row">
+      <button class="gold" onclick="openCodex()">📖 查看背诵锦囊</button>
+      <button class="ghost" onclick="showWrongBook()">📚 查看错题本</button>
+      <button class="ghost" onclick="clearWrong()">清空错题本</button>
+    </div>
+    <div class="footer-note">答题规则：每题 3 点生命值；连续答对有连击加分。按 Enter 可提交或进入下一题。</div>
+  `;
+}
+
+function startGame(m){
+  ensureAudio();
+  mode = m;
+  if(m === "scene") list = shuffle(Q.filter(x=>x.scene));
+  else if(m === "hot") list = shuffle(Q.filter(x=>x.hot));
+  else if(m === "wrong"){
+    list = Q.filter(x=>wrongBook.includes(x.id));
+    if(!list.length){ toast("错题本还是空的，先去闯关吧！"); return; }
+    list = shuffle(list);
+  } else list = shuffle(Q);
+  idx=0; hp=3; score=0; combo=0; maxCombo=0; correctCount=0;
+  renderQuestion();
+}
+
+/* ===================== 答题页 ===================== */
+const INPUT_ATTRS = `id="answerInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="80" placeholder="默写" aria-label="默写答案"`;
+function renderQuestion(){
+  answered=false; hintOpened=false;
+  setPlaying(true);
+  const item = list[idx];
+  const progress = Math.round((idx / list.length) * 100);
+  const isLongAnswer = item.a.some(ans => normalize(ans).length > 6);
+  const qHtml = escapeHtml(item.q).replace("____", isLongAnswer
+    ? `<textarea class="blank long" rows="1" ${INPUT_ATTRS}></textarea>`
+    : `<input class="blank" type="text" ${INPUT_ATTRS}>`);
+  document.getElementById("app").innerHTML = `
+    <div class="status">
+      <div class="stat hp"><span class="label">生命值</span><b>❤️ ${hp}</b></div>
+      <div class="stat score"><span class="label">得分</span><b>${score}</b></div>
+      <div class="stat combo"><span class="label">连击</span><b>${combo}</b></div>
+      <div class="stat level"><span class="label">进度</span><b>${idx+1}/${list.length}</b></div>
+    </div>
+    <div class="progress"><i style="width:${progress}%"></i></div>
+    <div class="panel">
+      <div class="q-head">
+        <span class="source">📜 ${escapeHtml(item.t)}</span>
+        ${item.scene ? `<span class="tag">情景理解</span>` : (item.hot ? `<span class="tag">高频易错</span>` : `<span class="tag">背诵默写</span>`)}
+      </div>
+      <div class="question">${qHtml}</div>
+      <div class="hint-box" id="hintBox">💡 ${escapeHtml(item.tip)}</div>
+      <div class="feedback" id="feedback"></div>
+      <div class="actions">
+        <button class="gold" id="hintBtn" onclick="showHint()">查看易错提示</button>
+        <button class="primary" id="submitBtn" onclick="checkAnswer()">提交答案</button>
+        <button class="blue" id="nextBtn" disabled onclick="nextQuestion()">下一题 ⏭</button>
+        <button class="ghost" onclick="renderHome()">返回首页</button>
+      </div>
+    </div>
+  `;
+  const input = document.getElementById("answerInput");
+  input.focus();
+  autoGrow(input);
+  input.addEventListener("input", ()=>autoGrow(input));
+  input.addEventListener("keydown", e=>{
+    // 拼音/手写选字时的回车只用于确认文字，不提交答案
+    if(e.isComposing || e.keyCode===229) return;
+    if(e.key==="Enter"){
+      e.preventDefault();
+      if(!answered) checkAnswer();
+      else nextQuestion();
+    }
+  });
+}
+
+function showHint(){
+  document.getElementById("hintBox").classList.add("show");
+}
+
+function checkAnswer(){
+  if(answered) return;
+  const item = list[idx];
+  const input = document.getElementById("answerInput");
+  const user = normalize(input.value);
+  if(!user){ input.focus(); toast("先写下你的答案哦！"); return; }
+  answered=true;
+  const correct = item.a.some(ans=>normalize(ans)===user);
+  const fb = document.getElementById("feedback");
+  const nextBtn = document.getElementById("nextBtn");
+  document.getElementById("submitBtn").disabled=true;
+  nextBtn.disabled=false;
+  input.disabled=true;
+
+  const rect = input.getBoundingClientRect();
+  if(correct){
+    combo++; maxCombo=Math.max(maxCombo,combo); correctCount++;
+    const gain = 10 + Math.min(combo-1,5)*2;
+    score += gain;
+    input.classList.add("correct");
+    fb.className=`feedback show ok ${combo>=3?"crit":""}`;
+    fb.innerHTML = combo>=3
+      ? `🔥 暴击连击 ${combo}！回答正确 <span class="answer">+${gain}分</span>`
+      : `🎉 回答正确！<span class="answer">+${gain}分</span>`;
+    showScoreFly(`+${gain}`, rect.left + rect.width/2, rect.top);
+    playSound(combo>=3 ? "crit" : "correct");
+    if(mode!=="wrong" && wrongBook.includes(item.id)){
+      wrongBook = wrongBook.filter(id=>id!==item.id); saveWrong();
+    }
+  }else{
+    combo=0; hp--;
+    input.classList.add("wrong");
+    const questionBox = document.querySelector(".question");
+    if(questionBox){
+      questionBox.classList.remove("shake");
+      void questionBox.offsetWidth;
+      questionBox.classList.add("shake");
+    }
+    fb.className="feedback show no";
+    fb.innerHTML = `💔 这题答错了。正确答案：<span class="answer">${item.a.join(" 或 ")}</span><div class="tip">${escapeHtml(item.tip)}</div>`;
+    playSound("wrong");
+    if(!wrongBook.includes(item.id)){ wrongBook.push(item.id); saveWrong(); }
+    if(hp<=0){
+      nextBtn.textContent="查看结果";
+    }
+  }
+  updateStatusOnly();
+  // 等键盘收起后，确保结果和“下一题”都在屏幕内
+  setTimeout(()=>nextBtn.scrollIntoView({block:"nearest",behavior:"smooth"}),300);
+}
+
+function updateStatusOnly(){
+  // 状态条随答题结果即时刷新
+  const stats=document.querySelectorAll(".stat b");
+  if(stats.length>=4){
+    stats[0].textContent=`❤️ ${hp}`;
+    stats[1].textContent=score;
+    stats[2].textContent=combo;
+    stats[3].textContent=`${idx+1}/${list.length}`;
+  }
+}
+
+function nextQuestion(){
+  if(hp<=0){ renderEnd(false); return; }
+  if(idx>=list.length-1){ renderEnd(true); return; }
+  idx++;
+  renderQuestion();
+}
+
+function getRank(accuracy, finished){
+  if(accuracy>=95) return {name:"最强王者", cls:"rank-king", icon:"👑", comment:"字词掌握非常扎实，保持这份认真！"};
+  if(accuracy>=85) return {name:"钻石段位", cls:"rank-diamond", icon:"💎", comment:"整体很棒，再把错题本中的字巩固一遍。"};
+  if(accuracy>=70) return {name:"黄金段位", cls:"rank-gold", icon:"🥇", comment:"基础不错，重点复习易错字和文言字词。"};
+  if(accuracy>=55) return {name:"白银段位", cls:"rank-silver", icon:"🥈", comment:"已经有一定基础，建议结合错题本反复默写。"};
+  return {name:"青铜段位", cls:"rank-bronze", icon:"🥉", comment:"先读背诵锦囊，再进行错题重练，慢慢来会更稳。"};
+}
+function renderEnd(finished){
+  const total = list.length;
+  const accuracy = total ? Math.round(correctCount/total*100) : 0;
+  const rankInfo = getRank(accuracy, finished);
+  if(finished) playSound("finish");
+  setPlaying(true);
+  document.getElementById("app").innerHTML = `
+    <section class="end panel">
+      <span class="crown">${rankInfo.icon}</span>
+      <h2>${finished?"闯关完成":"挑战结束"}</h2>
+      <div class="rank-badge ${rankInfo.cls}">${rankInfo.name}</div>
+      <p>${rankInfo.comment}</p>
+      <div class="stats-grid">
+        <div class="stat"><span class="label">得分</span><b>${score}</b></div>
+        <div class="stat"><span class="label">正确</span><b>${correctCount}/${total}</b></div>
+        <div class="stat"><span class="label">正确率</span><b>${accuracy}%</b></div>
+        <div class="stat"><span class="label">最高连击</span><b>${maxCombo}</b></div>
+      </div>
+      <div class="btn-row">
+        <button class="primary" onclick="startGame('${mode}')">再来一局</button>
+        <button class="gold" onclick="startGame('wrong')">错题重练</button>
+        <button class="blue" onclick="openCodex()">查看背诵锦囊</button>
+        <button class="ghost" onclick="renderHome()">返回首页</button>
+      </div>
+    </section>
+  `;
+}
+
+/* ===================== 错题本 ===================== */
+function showWrongBook(){
+  if(!wrongBook.length){ toast("错题本是空的，继续保持！"); return; }
+  const items = Q.filter(x=>wrongBook.includes(x.id));
+  setPlaying(true);
+  document.getElementById("app").innerHTML = `
+    <section class="panel">
+      <div class="q-head"><span class="source">📕 错题本（${items.length}题）</span></div>
+      <div class="wrong-list">
+        ${items.map(x=>`
+          <div class="wrong-item">
+            <div class="q">${escapeHtml(x.t)}：${escapeHtml(x.q)}</div>
+            <div class="a">正确答案：${x.a.join(" 或 ")}</div>
+            <div class="tip">${escapeHtml(x.tip)}</div>
+          </div>`).join("")}
+      </div>
+      <div class="btn-row">
+        <button class="primary" onclick="startGame('wrong')">开始错题重练</button>
+        <button class="ghost" onclick="renderHome()">返回首页</button>
+      </div>
+    </section>
+  `;
+}
+function clearWrong(){
+  if(confirm("确定清空错题本吗？")){
+    wrongBook=[]; saveWrong(); renderHome();
+  }
+}
+
+/* ===================== 背诵锦囊 ===================== */
+function openCodex(){
+  document.getElementById("codexBody").innerHTML = TEXTS.map(x=>`
+    <article class="text-item">
+      <h3>${escapeHtml(x.t)}</h3>
+      ${x.a?`<div class="author">${escapeHtml(x.a)}</div>`:""}
+      ${x.p.map(line=>`<div>${escapeHtml(line)}</div>`).join("")}
+    </article>
+  `).join("");
+  const modal = document.getElementById("codexModal");
+  modal.classList.add("show"); modal.scrollTop = 0;
+  document.body.classList.add("modal-open");
+}
+function closeCodex(){ document.body.classList.remove("modal-open"); document.getElementById("codexModal").classList.remove("show"); }
+document.getElementById("codexModal").addEventListener("click",e=>{
+  if(e.target.id==="codexModal") closeCodex();
+});
+
+/* 为题目补充稳定 id */
+Q.forEach((x,i)=>x.id=i);
+setSkin(currentSkin);
+renderHome();
+</script>
+</body>
+</html>
