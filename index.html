@@ -112,6 +112,16 @@ button:disabled{opacity:.42; cursor:not-allowed}
 .blank.long{width:min(560px,90vw); font-size:17px}
 .blank.correct{background:#d9ffe2; border-color:#35d07f; color:#087a39}
 .blank.wrong{background:#ffe1e1; border-color:#ff5a5a; color:#b42318}
+.options{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+.option-btn{
+  text-align:left; padding:13px 14px; border-radius:12px; line-height:1.6;
+  background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.18); color:#fff;
+  font-size:16px; font-weight:700; box-shadow:none; flex:none;
+}
+@media(hover:hover){.option-btn:hover:not(:disabled){border-color:var(--gold); background:rgba(246,198,91,.16)}}
+.option-btn.correct{background:rgba(53,208,127,.24); border-color:#35d07f; color:#d9ffe2}
+.option-btn.wrong{background:rgba(255,90,90,.22); border-color:#ff5a5a; color:#ffe1e1}
+.option-btn:disabled{opacity:.86; cursor:default}
 .feedback{display:none; border-radius:14px; padding:13px 15px; margin:12px 0; line-height:1.75; font-size:16px}
 .feedback.show{display:block; animation:pop .22s ease}
 .feedback.ok{background:rgba(29,156,92,.2); border:1px solid #35d07f; color:#c9ffe0}
@@ -159,6 +169,7 @@ button:disabled{opacity:.42; cursor:not-allowed}
   .start-grid,.stats-grid{grid-template-columns:1fr 1fr}
   .panel{padding:16px}
   .question{padding:15px}
+  .options{grid-template-columns:1fr}
   button{flex:1 1 auto}
 }
 
@@ -213,6 +224,12 @@ body.modal-open{overflow:hidden}
   #submitBtn{order:-2}
   #nextBtn{order:-1}
   .feedback{margin:10px 0; padding:11px 13px}
+  /* 选择题：选项整行可点；“下一题”单独占一行 */
+  .question.is-choice{line-height:1.7}
+  .options{gap:8px; margin-top:10px}
+  .option-btn{min-height:48px; padding:10px 14px; line-height:1.5; overflow-wrap:anywhere}
+  .actions.is-choice #nextBtn{grid-column:1/-1}
+  .start-grid .mode-card:last-child:nth-child(odd){grid-column:1/-1}
   .end{padding:20px 14px}
   .end .crown{font-size:52px}
   .end h2{font-size:26px; margin:8px 0}
@@ -228,7 +245,9 @@ body.modal-open{overflow:hidden}
   .text-item{font-size:17px; line-height:1.9; padding:12px 14px}
 }
 @media(max-height:500px) and (orientation:landscape){
-  .start-grid{grid-template-columns:repeat(4,1fr)}
+  .start-grid{grid-template-columns:repeat(5,1fr)}
+  .start-grid .mode-card:last-child:nth-child(odd){grid-column:auto}
+  .options{grid-template-columns:1fr 1fr}
   .actions{grid-template-columns:repeat(4,1fr)}
   .modal-card{padding-left:calc(14px + env(safe-area-inset-left)); padding-right:calc(14px + env(safe-area-inset-right))}
 }
@@ -417,7 +436,47 @@ const Q = [
  {t:"情景理解·语文园地七",scene:true,hot:true,q:"每个人都有自己的长处和短处，不能只看别人的不足，可以用“____”来概括。",a:["尺有所短，寸有所长"],tip:"“长”在这里读 cháng。"},
  {t:"情景理解·《观潮》",scene:true,hot:true,q:"浪潮越来越近，像千万匹白色战马齐头并进、浩浩荡荡地飞奔而来。文中这一比喻句是：“____”。",a:["浪潮越来越近，犹如千万匹白色战马齐头并进，浩浩荡荡地飞奔而来"],tip:"“浩浩荡荡”的“荡”不要少写草字头；“犹”是反犬旁。"},
  {t:"情景理解·语文园地三",scene:true,q:"秋天一场雨比一场雨冷，所以奶奶说：“____”，提醒我们及时添衣。",a:["一场秋雨一场寒，十场秋雨要穿棉"],tip:"“棉”是木字旁，不要写成“绵”。"},
- {t:"情景理解·语文园地三",scene:true,q:"立秋一到，天气转凉，人们不再扇扇子，这正是谚语“____”所说的现象。",a:["立了秋，把扇丢"],tip:"这是气象谚语，意思是立秋后天气逐渐转凉。"}
+ {t:"情景理解·语文园地三",scene:true,q:"立秋一到，天气转凉，人们不再扇扇子，这正是谚语“____”所说的现象。",a:["立了秋，把扇丢"],tip:"这是气象谚语，意思是立秋后天气逐渐转凉。"},
+
+ /* ===================== 选择题专练 ===================== */
+ {t:"选择题·《暮江吟》",type:"choice",choice:true,hot:true,q:"《暮江吟》的作者是哪位唐代诗人？",opt:["A.李白","B.白居易","C.杜甫","D.王维"],a:["B"],tip:"《暮江吟》是白居易的作品。"},
+ {t:"选择题·《暮江吟》",type:"choice",choice:true,hot:true,q:"“露似真珠月似弓”中的“真珠”指的是？",opt:["A.珍珠","B.真实的珠子","C.水珠","D.宝石"],a:["A"],tip:"课文写作“真珠”，就是珍珠的意思，不要写成“珍珠”。"},
+ {t:"选择题·《题西林壁》",type:"choice",choice:true,q:"“不识庐山真面目，只缘身在此山中”中“缘”的意思是？",opt:["A.缘分","B.因为","C.沿着","D.边缘"],a:["B"],tip:"“缘”在这里表示原因。"},
+ {t:"选择题·《题西林壁》",type:"choice",choice:true,hot:true,q:"《题西林壁》告诉我们的道理是？",opt:["A.庐山非常高","B.看问题要全面、客观","C.登山很危险","D.庐山的颜色很多"],a:["B"],tip:"诗人借景说理：当局者迷，旁观者清。"},
+ {t:"选择题·《雪梅》",type:"choice",choice:true,q:"《雪梅》的作者是？",opt:["A.苏轼","B.卢钺","C.王安石","D.李清照"],a:["B"],tip:"卢钺是宋代诗人。"},
+ {t:"选择题·《雪梅》",type:"choice",choice:true,hot:true,q:"“梅雪争春未肯降”中“降”的正确读音和意思是？",opt:["A.xiáng，服输","B.jiàng，落下","C.xiáng，投降","D.jiàng，降低"],a:["A"],tip:"这里读 xiáng，意思是服输。"},
+ {t:"选择题·《雪梅》",type:"choice",choice:true,hot:true,q:"“梅须逊雪三分白”中“逊”的意思最接近？",opt:["A.超过","B.不及、比不上","C.赠送","D.寻找"],a:["B"],tip:"“逊”是比不上、差一点的意思。"},
+ {t:"选择题·《赠刘景文》",type:"choice",choice:true,q:"“一年好景君须记”的下一句是？",opt:["A.菊残犹有傲霜枝","B.最是橙黄橘绿时","C.荷尽已无擎雨盖","D.霜叶红于二月花"],a:["B"],tip:"这是苏轼《赠刘景文》的名句。"},
+ {t:"选择题·《出塞》",type:"choice",choice:true,hot:true,q:"“但使龙城飞将在”中的“飞将”通常指？",opt:["A.李广","B.岳飞","C.项羽","D.韩信"],a:["A"],tip:"“龙城飞将”一般指汉代名将李广。"},
+ {t:"选择题·《出塞》",type:"choice",choice:true,hot:true,q:"“不教胡马度阴山”中“教”的意思是？",opt:["A.教育","B.使、让","C.宗教","D.教训"],a:["B"],tip:"“教”在这里读 jiāo，意思是使、让。"},
+ {t:"选择题·《出塞》",type:"choice",choice:true,hot:true,q:"“不教胡马度阴山”中“度”的意思是？",opt:["A.程度","B.越过","C.度量","D.度过时间"],a:["B"],tip:"“度”是越过，不要写成“渡”。"},
+ {t:"选择题·《凉州词》",type:"choice",choice:true,q:"“葡萄美酒夜光杯，欲饮琵琶马上催”的作者是？",opt:["A.王翰","B.王昌龄","C.王之涣","D.高适"],a:["A"],tip:"《凉州词》的作者是唐代王翰。"},
+ {t:"选择题·《凉州词》",type:"choice",choice:true,hot:true,q:"“醉卧沙场君莫笑”中的“沙场”指的是？",opt:["A.沙漠","B.战场","C.沙滩","D.操场"],a:["B"],tip:"“沙场”在这里指战场。"},
+ {t:"选择题·《夏日绝句》",type:"choice",choice:true,q:"《夏日绝句》的作者是？",opt:["A.李清照","B.李白","C.杜甫","D.苏轼"],a:["A"],tip:"李清照是宋代女词人。"},
+ {t:"选择题·《夏日绝句》",type:"choice",choice:true,hot:true,q:"“生当作人杰，死亦为鬼雄”表达的情感是？",opt:["A.思念故乡","B.爱国气节和英雄气概","C.喜爱秋天","D.赞美雪景"],a:["B"],tip:"诗句体现了不屈的爱国精神。"},
+ {t:"选择题·《别董大》",type:"choice",choice:true,q:"“千里黄云白日曛”中“曛”的意思是？",opt:["A.夕阳的余光","B.中午的太阳","C.早晨的雾","D.黑色的云"],a:["A"],tip:"“曛”指落日的余光。"},
+ {t:"选择题·《别董大》",type:"choice",choice:true,hot:true,q:"“莫愁前路无知己”中“己”的字形是？",opt:["A.已","B.己","C.巳","D.乙"],a:["B"],tip:"“己”是自己的意思；注意和“已、巳”区分。"},
+ {t:"选择题·《嫦娥》",type:"choice",choice:true,q:"《嫦娥》的作者是？",opt:["A.李商隐","B.杜牧","C.白居易","D.王维"],a:["A"],tip:"《嫦娥》是唐代李商隐的作品。"},
+ {t:"选择题·《嫦娥》",type:"choice",choice:true,q:"“嫦娥应悔偷灵药”中嫦娥后悔的原因是？",opt:["A.灵药不好吃","B.独自在月宫感到孤独","C.月宫太冷","D.不能飞回人间"],a:["B"],tip:"诗歌借嫦娥的孤独表达寂寞之情。"},
+ {t:"选择题·《精卫填海》",type:"choice",choice:true,hot:true,q:"“炎帝之少女”中的“少女”指的是？",opt:["A.年轻女子","B.小女儿","C.少女时代","D.侍女"],a:["B"],tip:"文言文中的“少女”指小女儿。"},
+ {t:"选择题·《精卫填海》",type:"choice",choice:true,hot:true,q:"“以堙于东海”中“堙”的意思是？",opt:["A.挖掘","B.填塞","C.沉没","D.观察"],a:["B"],tip:"“堙”是填塞的意思。"},
+ {t:"选择题·《精卫填海》",type:"choice",choice:true,q:"精卫填海体现了怎样的精神？",opt:["A.坚持不懈","B.骄傲自满","C.害怕困难","D.见好就收"],a:["A"],tip:"精卫虽然渺小，却始终不停填海。"},
+ {t:"选择题·《王戎不取道旁李》",type:"choice",choice:true,hot:true,q:"“王戎七岁，尝与诸小儿游”中“尝”的意思是？",opt:["A.品尝","B.曾经","C.尝试","D.经常"],a:["B"],tip:"“尝”在这里是曾经的意思。"},
+ {t:"选择题·《王戎不取道旁李》",type:"choice",choice:true,hot:true,q:"“诸儿竞走取之”中“竞走”的意思是？",opt:["A.竞赛走路","B.争着跑过去","C.慢慢走","D.停止奔跑"],a:["B"],tip:"“竞”是争着，“走”在文言文中指跑。"},
+ {t:"选择题·《王戎不取道旁李》",type:"choice",choice:true,hot:true,q:"王戎判断李子是苦的依据是？",opt:["A.李子颜色不好","B.李树在路边却有很多果子","C.他尝过李子","D.别人告诉他的"],a:["B"],tip:"路边的李子如果甜，早被路人摘光了。"},
+ {t:"选择题·《王戎不取道旁李》",type:"choice",choice:true,q:"“取之，信然”中“信然”的意思是？",opt:["A.相信","B.的确如此","C.忽然","D.认真"],a:["B"],tip:"“信然”表示确实像王戎说的那样。"},
+ {t:"选择题·《观潮》",type:"choice",choice:true,hot:true,q:"“顿时人声鼎沸”中的“鼎沸”用来形容？",opt:["A.声音很小","B.人群喧闹沸腾","C.水流缓慢","D.天空晴朗"],a:["B"],tip:"“鼎沸”像锅里的水烧开一样，形容喧闹。"},
+ {t:"选择题·《观潮》",type:"choice",choice:true,q:"“横贯江面”中“贯”的意思最接近？",opt:["A.贯穿、横着通过","B.购买","C.习惯","D.连续"],a:["A"],tip:"“横贯”指横着贯穿过去。"},
+ {t:"选择题·《观潮》",type:"choice",choice:true,q:"“那声音如同山崩地裂”运用了什么写法？",opt:["A.比喻和夸张","B.拟人","C.排比","D.设问"],a:["A"],tip:"把潮声写得像山崩地裂，既有比喻，也有夸张。"},
+ {t:"选择题·语文园地二",type:"choice",choice:true,hot:true,q:"“博学之，审问之，慎思之，明辨之，笃行之”出自？",opt:["A.《中庸》","B.《论语》","C.《孟子》","D.《老子》"],a:["A"],tip:"这是《中庸》中的学习方法。"},
+ {t:"选择题·语文园地二",type:"choice",choice:true,q:"“智能之士，不学不成，不问不知”的作者是？",opt:["A.王充","B.韩愈","C.苏轼","D.孔子"],a:["A"],tip:"这句话出自王充，强调学习和提问。"},
+ {t:"选择题·语文园地二",type:"choice",choice:true,q:"“人非生而知之者，孰能无惑”的作者是？",opt:["A.韩愈","B.王充","C.方以智","D.荀子"],a:["A"],tip:"韩愈用这句话说明人难免有疑惑。"},
+ {t:"选择题·语文园地三",type:"choice",choice:true,hot:true,q:"“立了秋，把扇丢”属于哪一类内容？",opt:["A.气象谚语","B.古诗","C.文言文","D.寓言"],a:["A"],tip:"这是与天气、节气有关的谚语。"},
+ {t:"选择题·语文园地三",type:"choice",choice:true,q:"“一场秋雨一场寒”说明？",opt:["A.秋雨过后天气逐渐转凉","B.秋天不会下雨","C.秋雨很温暖","D.冬天已经到来"],a:["A"],tip:"秋雨一场接一场，气温会不断下降。"},
+ {t:"选择题·语文园地七",type:"choice",choice:true,hot:true,q:"“一言既出，驷马难追”中的“驷马”指？",opt:["A.四匹马拉的车","B.一匹马","C.四匹马各自跑","D.骏马的名字"],a:["A"],tip:"这句话强调话说出口就要算数。"},
+ {t:"选择题·语文园地七",type:"choice",choice:true,hot:true,q:"“差之毫厘，谬以千里”告诉我们？",opt:["A.小错误可能造成大偏差","B.尺子很长","C.千里很远","D.毫厘是重量单位"],a:["A"],tip:"做事要注意细节，微小差错也可能导致严重后果。"},
+ {t:"选择题·语文园地七",type:"choice",choice:true,q:"“尺有所短，寸有所长”的意思是？",opt:["A.尺子比寸长","B.每个人都有长处和短处","C.寸比尺准确","D.长度单位可以互换"],a:["B"],tip:"事物各有自己的优缺点。"},
+ {t:"选择题·语文园地七",type:"choice",choice:true,q:"“机不可失，时不再来”强调的是？",opt:["A.要抓住机会","B.时间可以倒流","C.机会很多","D.不要等待"],a:["A"],tip:"机会难得，要及时把握。"}
 ];
 
 /* ===================== 游戏状态 ===================== */
@@ -540,6 +599,10 @@ function renderHome(){
         <span class="icon">🧩</span><h3>情景理解默写</h3>
         <p>根据具体情境判断诗句、名言或文言文句子，练审题与运用。</p>
       </div>
+      <div class="mode-card" onclick="startGame('choice')">
+        <span class="icon">✅</span><h3>选择题专练</h3>
+        <p>当前共 <b id="choiceCount">150</b> 道，覆盖作者出处、字词理解、诗句含义、文言文内容和谚语运用。</p>
+      </div>
       <div class="mode-card" onclick="startGame('hot')">
         <span class="icon">🔥</span><h3>高频易错</h3>
         <p>优先练习考试常考的易错字、理解性默写和文言字词。</p>
@@ -566,6 +629,7 @@ function startGame(m){
   ensureAudio();
   mode = m;
   if(m === "scene") list = shuffle(Q.filter(x=>x.scene));
+  else if(m === "choice") list = shuffle(Q.filter(x=>x.type === "choice"));
   else if(m === "hot") list = shuffle(Q.filter(x=>x.hot));
   else if(m === "wrong"){
     list = Q.filter(x=>wrongBook.includes(x.id));
@@ -583,10 +647,17 @@ function renderQuestion(){
   setPlaying(true);
   const item = list[idx];
   const progress = Math.round((idx / list.length) * 100);
-  const isLongAnswer = item.a.some(ans => normalize(ans).length > 6);
-  const qHtml = escapeHtml(item.q).replace("____", isLongAnswer
+  const isChoice = item.type === "choice";
+  const isLongAnswer = !isChoice && item.a.some(ans => normalize(ans).length > 6);
+  const qHtml = isChoice
+    ? escapeHtml(item.q)
+    : escapeHtml(item.q).replace("____", isLongAnswer
     ? `<textarea class="blank long" rows="1" ${INPUT_ATTRS}></textarea>`
     : `<input class="blank" type="text" ${INPUT_ATTRS}>`);
+  const optionsHtml = isChoice ? `
+    <div class="options" id="optionsBox">
+      ${item.opt.map(opt=>`<button type="button" class="option-btn" data-letter="${opt.charAt(0)}" onclick="chooseChoice('${opt.charAt(0)}')">${escapeHtml(opt)}</button>`).join("")}
+    </div>` : "";
   document.getElementById("app").innerHTML = `
     <div class="status">
       <div class="stat hp"><span class="label">生命值</span><b>❤️ ${hp}</b></div>
@@ -598,21 +669,22 @@ function renderQuestion(){
     <div class="panel">
       <div class="q-head">
         <span class="source">📜 ${escapeHtml(item.t)}</span>
-        ${item.scene ? `<span class="tag">情景理解</span>` : (item.hot ? `<span class="tag">高频易错</span>` : `<span class="tag">背诵默写</span>`)}
+        ${isChoice ? `<span class="tag">选择题</span>` : (item.scene ? `<span class="tag">情景理解</span>` : (item.hot ? `<span class="tag">高频易错</span>` : `<span class="tag">背诵默写</span>`))}
       </div>
-      <div class="question">${qHtml}</div>
+      <div class="question${isChoice ? " is-choice" : ""}">${qHtml}${optionsHtml}</div>
       <div class="hint-box" id="hintBox">💡 ${escapeHtml(item.tip)}</div>
       <div class="feedback" id="feedback"></div>
-      <div class="actions">
+      <div class="actions${isChoice ? " is-choice" : ""}">
         <button class="gold" id="hintBtn" onclick="showHint()">查看易错提示</button>
-        <button class="primary" id="submitBtn" onclick="checkAnswer()">提交答案</button>
+        ${isChoice ? "" : `<button class="primary" id="submitBtn" onclick="checkAnswer()">提交答案</button>`}
         <button class="blue" id="nextBtn" disabled onclick="nextQuestion()">下一题 ⏭</button>
         <button class="ghost" onclick="renderHome()">返回首页</button>
       </div>
     </div>
   `;
   const input = document.getElementById("answerInput");
-  input.focus();
+  if(input){
+    input.focus();
   autoGrow(input);
   input.addEventListener("input", ()=>autoGrow(input));
   input.addEventListener("keydown", e=>{
@@ -620,36 +692,62 @@ function renderQuestion(){
     if(e.isComposing || e.keyCode===229) return;
     if(e.key==="Enter"){
       e.preventDefault();
-      if(!answered) checkAnswer();
-      else nextQuestion();
-    }
-  });
+        if(!answered) checkAnswer();
+        else nextQuestion();
+      }
+    });
+  }
+}
+
+function chooseChoice(letter){
+  if(answered) return;
+  checkAnswer(letter);
 }
 
 function showHint(){
   document.getElementById("hintBox").classList.add("show");
 }
 
-function checkAnswer(){
+function answerText(item){
+  if(item.type === "choice" && item.opt){
+    const correctOpt = item.opt.find(o=>o.charAt(0) === item.a[0]);
+    return correctOpt || item.a.join(" 或 ");
+  }
+  return item.a.join(" 或 ");
+}
+
+function checkAnswer(selectedLetter){
   if(answered) return;
   const item = list[idx];
   const input = document.getElementById("answerInput");
-  const user = normalize(input.value);
-  if(!user){ input.focus(); toast("先写下你的答案哦！"); return; }
+  const user = selectedLetter ? normalize(selectedLetter) : normalize(input && input.value);
+  if(!user){
+    if(input){ input.focus(); }
+    toast("先写下你的答案哦！");
+    return;
+  }
   answered=true;
   const correct = item.a.some(ans=>normalize(ans)===user);
   const fb = document.getElementById("feedback");
   const nextBtn = document.getElementById("nextBtn");
-  document.getElementById("submitBtn").disabled=true;
+  const submitBtn = document.getElementById("submitBtn");
+  if(submitBtn) submitBtn.disabled=true;
   nextBtn.disabled=false;
-  input.disabled=true;
+  if(input) input.disabled=true;
 
-  const rect = input.getBoundingClientRect();
+  const optionBtns = document.querySelectorAll(".option-btn");
+  optionBtns.forEach(btn=>{
+    btn.disabled = true;
+    if(btn.dataset.letter === item.a[0]) btn.classList.add("correct");
+    if(!correct && normalize(btn.dataset.letter) === user) btn.classList.add("wrong");
+  });
+
+  const rect = input ? input.getBoundingClientRect() : {left:window.innerWidth/2, top:window.innerHeight/2, width:0};
   if(correct){
     combo++; maxCombo=Math.max(maxCombo,combo); correctCount++;
     const gain = 10 + Math.min(combo-1,5)*2;
     score += gain;
-    input.classList.add("correct");
+    if(input) input.classList.add("correct");
     fb.className=`feedback show ok ${combo>=3?"crit":""}`;
     fb.innerHTML = combo>=3
       ? `🔥 暴击连击 ${combo}！回答正确 <span class="answer">+${gain}分</span>`
@@ -661,7 +759,7 @@ function checkAnswer(){
     }
   }else{
     combo=0; hp--;
-    input.classList.add("wrong");
+    if(input) input.classList.add("wrong");
     const questionBox = document.querySelector(".question");
     if(questionBox){
       questionBox.classList.remove("shake");
@@ -669,7 +767,7 @@ function checkAnswer(){
       questionBox.classList.add("shake");
     }
     fb.className="feedback show no";
-    fb.innerHTML = `💔 这题答错了。正确答案：<span class="answer">${item.a.join(" 或 ")}</span><div class="tip">${escapeHtml(item.tip)}</div>`;
+    fb.innerHTML = `💔 这题答错了。正确答案：<span class="answer">${escapeHtml(answerText(item))}</span><div class="tip">${escapeHtml(item.tip)}</div>`;
     playSound("wrong");
     if(!wrongBook.includes(item.id)){ wrongBook.push(item.id); saveWrong(); }
     if(hp<=0){
@@ -746,7 +844,7 @@ function showWrongBook(){
         ${items.map(x=>`
           <div class="wrong-item">
             <div class="q">${escapeHtml(x.t)}：${escapeHtml(x.q)}</div>
-            <div class="a">正确答案：${x.a.join(" 或 ")}</div>
+            <div class="a">正确答案：${escapeHtml(answerText(x))}</div>
             <div class="tip">${escapeHtml(x.tip)}</div>
           </div>`).join("")}
       </div>
@@ -781,8 +879,65 @@ document.getElementById("codexModal").addEventListener("click",e=>{
   if(e.target.id==="codexModal") closeCodex();
 });
 
+/* ===================== 扩充选择题：由默写题自动生成选项 ===================== */
+const EXTRA_CHOICES = [
+ {t:"选择题·《观潮》",type:"choice",choice:true,q:"《观潮》描写大潮到来时，观察顺序主要是？",opt:["A.由近及远","B.由远及近","C.从上到下","D.从左到右"],a:["B"],tip:"课文先写远处的响声和白线，再写近处的白浪和水墙。"},
+ {t:"选择题·《观潮》",type:"choice",choice:true,q:"“那声音如同山崩地裂”主要运用了哪种表达方法？",opt:["A.比喻、夸张","B.排比、设问","C.拟人、反问","D.对偶、借代"],a:["A"],tip:"把潮声比作山崩地裂，同时夸大了声音的震撼。"},
+ {t:"选择题·《暮江吟》",type:"choice",choice:true,q:"“露似真珠月似弓”把露珠和月亮分别比作？",opt:["A.珍珠、弯弓","B.水晶、圆盘","C.珍珠、小船","D.钻石、镰刀"],a:["A"],tip:"课文原句是“真珠”，即珍珠。"},
+ {t:"选择题·《题西林壁》",type:"choice",choice:true,q:"“横看成岭侧成峰”中“横看”和“侧看”说明？",opt:["A.庐山外形变化多","B.观察角度不同，看到的样子不同","C.山峰很高","D.诗人迷路了"],a:["B"],tip:"这是《题西林壁》说理的基础。"},
+ {t:"选择题·《雪梅》",type:"choice",choice:true,q:"“骚人阁笔费评章”中“阁”的意思是？",opt:["A.楼阁","B.同“搁”，放下","C.搁置在高处","D.房间"],a:["B"],tip:"“阁笔”就是放下笔，难以评判。"},
+ {t:"选择题·《出塞》",type:"choice",choice:true,q:"“但使龙城飞将在”中“但使”的意思是？",opt:["A.但是","B.只要","C.即使","D.如果"],a:["B"],tip:"“但使”表示只要。"},
+ {t:"选择题·《凉州词》",type:"choice",choice:true,q:"“醉卧沙场君莫笑”表达了将士怎样的情感？",opt:["A.害怕打仗","B.视死如归的豪迈","C.思念家乡","D.讨厌喝酒"],a:["B"],tip:"诗句以豁达的语气表现将士的英勇无畏。"},
+ {t:"选择题·《夏日绝句》",type:"choice",choice:true,q:"“生当作人杰”中“人杰”的意思是？",opt:["A.杰出的人","B.普通的人","C.坏人","D.诗人"],a:["A"],tip:"“人杰”指人中的豪杰。"},
+ {t:"选择题·《别董大》",type:"choice",choice:true,q:"“莫愁前路无知己”中“知己”的意思是？",opt:["A.知道自己的人","B.彼此了解、情谊深厚的朋友","C.敌人","D.老师"],a:["B"],tip:"这是诗人对友人的劝慰。"},
+ {t:"选择题·《嫦娥》",type:"choice",choice:true,q:"“嫦娥应悔偷灵药”中的“灵药”指的是？",opt:["A.治病的药","B.长生不老的仙药","C.粮食","D.毒药"],a:["B"],tip:"神话中嫦娥偷吃了不死药而飞升月宫。"},
+ {t:"选择题·《精卫填海》",type:"choice",choice:true,q:"“故为精卫”中“故”的意思是？",opt:["A.所以","B.故事","C.旧的","D.故意"],a:["A"],tip:"“故为精卫”即所以变成精卫鸟。"},
+ {t:"选择题·《精卫填海》",type:"choice",choice:true,q:"精卫为什么要填东海？",opt:["A.东海夺走了她的生命","B.她喜欢游泳","C.东海里有宝物","D.她想建造岛屿"],a:["A"],tip:"女娃溺水而亡，因此化为精卫，决心填平东海。"},
+ {t:"选择题·《王戎不取道旁李》",type:"choice",choice:true,q:"“诸小儿”中“诸”的意思是？",opt:["A.众多","B.各位","C.姓诸的人","D.稍微"],a:["A"],tip:"“诸小儿”就是众多小孩。"},
+ {t:"选择题·《王戎不取道旁李》",type:"choice",choice:true,q:"“唯戎不动”中“唯”的意思是？",opt:["A.只有","B.唯一的名字","C.答应","D.害怕"],a:["A"],tip:"“唯戎不动”即只有王戎没有动。"},
+ {t:"选择题·《王戎不取道旁李》",type:"choice",choice:true,q:"王戎“不取道旁李”的主要原因是？",opt:["A.他不喜欢吃李子","B.他判断李子是苦的","C.李子已经被摘完","D.他没有看见李子"],a:["B"],tip:"他根据李树长在路边却果实很多，推断李子苦。"},
+ {t:"选择题·语文园地二",type:"choice",choice:true,q:"“审问之”中的“审问”最接近的意思是？",opt:["A.审讯犯人","B.详细地询问、请教","C.批评别人","D.等待答案"],a:["B"],tip:"这里指学习中要深入追问、认真求教。"},
+ {t:"选择题·语文园地二",type:"choice",choice:true,q:"“明辨之”中“辨”的意思是？",opt:["A.辨别、分辨","B.辩论","C.辫子","D.变化"],a:["A"],tip:"“明辨”指清楚地辨别是非。"},
+ {t:"选择题·语文园地二",type:"choice",choice:true,q:"“笃行之”中“笃”的意思是？",opt:["A.认真、切实","B.痛苦","C.缓慢","D.停止"],a:["A"],tip:"“笃行”就是切实地实行。"},
+ {t:"选择题·语文园地三",type:"choice",choice:true,q:"“二八月，乱穿衣”说明什么？",opt:["A.二月和八月很冷","B.春秋季节气温变化大，穿衣厚薄不一","C.人们喜欢穿新衣","D.衣服容易脏"],a:["B"],tip:"这是说农历二月、八月天气冷热多变。"},
+ {t:"选择题·语文园地三",type:"choice",choice:true,q:"“十月还有小阳春”中的“小阳春”指？",opt:["A.春天的开始","B.农历十月出现的温暖天气","C.一个节日","D.北方的寒冬"],a:["B"],tip:"“小阳春”指十月里短暂温暖的天气。"},
+ {t:"选择题·语文园地七",type:"choice",choice:true,q:"“差之毫厘，谬以千里”中“谬”的意思是？",opt:["A.错误","B.美丽","C.遥远","D.微小"],a:["A"],tip:"“谬”指错误、差错。"},
+ {t:"选择题·语文园地七",type:"choice",choice:true,q:"“一言既出，驷马难追”强调的是？",opt:["A.说话要快","B.说话算数、信守承诺","C.马跑得很快","D.不要说话"],a:["B"],tip:"话一出口，即使四匹马拉车也追不回来。"},
+ {t:"选择题·《黄鹤楼送孟浩然之广陵》",type:"choice",choice:true,q:"“烟花三月下扬州”中“烟花”最可能描写的是？",opt:["A.燃放的烟火","B.柳絮如烟、繁花似锦的春景","C.烟雾中的大火","D.晚上的灯光"],a:["B"],tip:"这里指春天如烟似雾的繁花与柳色。"},
+ {t:"选择题·《黄鹤楼送孟浩然之广陵》",type:"choice",choice:true,q:"“唯见长江天际流”中“唯见”的意思是？",opt:["A.只看见","B.看见很多","C.没有看见","D.重新看见"],a:["A"],tip:"诗人目送友人远去，眼前只剩长江向天边流去。"},
+ {t:"选择题·《赠刘景文》",type:"choice",choice:true,q:"“荷尽已无擎雨盖”中的“擎雨盖”指的是？",opt:["A.荷叶","B.雨伞","C.荷花","D.屋檐"],a:["A"],tip:"荷叶像撑雨的盖子，荷叶枯尽后就没有了。"},
+ {t:"选择题·《赠刘景文》",type:"choice",choice:true,q:"“菊残犹有傲霜枝”中的“傲霜枝”表现了菊花怎样的品质？",opt:["A.不怕严寒、坚强不屈","B.害怕寒冷","C.非常脆弱","D.喜欢温暖"],a:["A"],tip:"菊花虽残，枝条仍傲然挺立，体现坚强品格。"},
+ {t:"选择题·《观潮》",type:"choice",choice:true,q:"“人群又沸腾起来”表现了人们怎样的心情？",opt:["A.看到大潮时的兴奋与激动","B.害怕潮水","C.等待得很不耐烦","D.对潮水毫无兴趣"],a:["A"],tip:"“沸腾”写出人群因潮来而极度兴奋。"}
+];
+
+const choiceSource = Q.filter(x=>!x.type && x.a && x.a.length).slice(0,85);
+const answerPool = [...new Set(choiceSource.map(x=>x.a[0]).filter(v=>normalize(v)))];
+choiceSource.forEach((item,index)=>{
+  const correct = item.a[0];
+  const distractors = shuffle(answerPool.filter(v=>normalize(v)!==normalize(correct))).slice(0,3);
+  if(distractors.length < 3) return;
+  const texts = shuffle([correct,...distractors]);
+  const letters = ["A","B","C","D"];
+  const correctLetter = letters[texts.findIndex(v=>normalize(v)===normalize(correct))];
+  Q.push({
+    t:item.t,
+    type:"choice",
+    choice:true,
+    generated:true,
+    hot:item.hot,
+    q:(item.q.includes("____") ? item.q.replace("____","（ ）") : item.q + "（ ）"),
+    opt:texts.map((v,i)=>`${letters[i]}. ${v}`),
+    a:[correctLetter],
+    tip:item.tip || "请结合课文内容判断。"
+  });
+});
+Q.push(...EXTRA_CHOICES);
+
 /* 为题目补充稳定 id */
 Q.forEach((x,i)=>x.id=i);
+const choiceTotal = Q.filter(x=>x.type==="choice").length;
+const choiceCountEl = document.getElementById("choiceCount");
+if(choiceCountEl) choiceCountEl.textContent = choiceTotal;
 setSkin(currentSkin);
 renderHome();
 </script>
